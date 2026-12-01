@@ -1,0 +1,13 @@
+[consumidor PID=8572] Escutando fila: http://localhost:9324/000000000000/guias
+8572 guia G-R-001 H-Recife
+8572 guia G-R-005 H-Recife
+8572 guia G-R-006 H-Recife
+8572 guia G-R-007 H-Recife
+8572 guia G-R-009 H-Recife
+8572 guia G-R-010 H-Recife
+8572 guia G-R-013 H-Recife
+8572 guia G-R-015 H-Recife
+8572 guia G-R-017 H-Recife
+8572 guia G-R-020 H-Recife
+falhou; volta para a fila: Pedido inválido: campo 'requisicaoId' ausente {'ApproximateReceiveCount': '1'}
+falhou; volta para a fila: Pedido inválido: campo 'requisicaoId' ausente {'ApproximateReceiveCount': '3'}

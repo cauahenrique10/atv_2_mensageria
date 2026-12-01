@@ -1,0 +1,71 @@
+=== 1. Atributos da fila principal (guias) com RedrivePolicy ===
+{
+    "Attributes": {
+        "VisibilityTimeout": "15",
+        "RedrivePolicy": "{\"deadLetterTargetArn\":\"arn:aws:sqs:elasticmq:000000000000:guias-dlq\",\"maxReceiveCount\":3}",
+        "QueueArn": "arn:aws:sqs:elasticmq:000000000000:guias"
+    }
+}
+
+=== 2. Saida do produtor.py ===
+21 mensagens enviadas
+
+=== 3. Saida do consumidor.py (mesmo codigo original) ===
+[consumidor PID=20144] Escutando fila: http://localhost:9324/000000000000/guias
+20144 guia G-R-001 H-Recife
+20144 guia G-R-002 H-Recife
+20144 guia G-R-003 H-Recife
+20144 guia G-R-004 H-Recife
+20144 guia G-R-005 H-Recife
+20144 guia G-R-006 H-Recife
+20144 guia G-R-007 H-Recife
+20144 guia G-R-008 H-Recife
+20144 guia G-R-009 H-Recife
+20144 guia G-R-010 H-Recife
+20144 guia G-R-011 H-Recife
+20144 guia G-R-012 H-Recife
+20144 guia G-R-013 H-Recife
+20144 guia G-R-014 H-Recife
+20144 guia G-R-015 H-Recife
+20144 guia G-R-016 H-Recife
+20144 guia G-R-017 H-Recife
+20144 guia G-R-018 H-Recife
+20144 guia G-R-019 H-Recife
+20144 guia G-R-020 H-Recife
+falhou; volta para a fila: Pedido inválido: campo 'requisicaoId' ausente {'ApproximateReceiveCount': '1'}
+falhou; volta para a fila: Pedido inválido: campo 'requisicaoId' ausente {'ApproximateReceiveCount': '2'}
+falhou; volta para a fila: Pedido inválido: campo 'requisicaoId' ausente {'ApproximateReceiveCount': '3'}
+
+=== 4. Contagem de mensagens na fila principal (guias) apos 3 tentativas ===
+{
+    "Attributes": {
+        "ApproximateNumberOfMessages": "0",
+        "ApproximateNumberOfMessagesNotVisible": "0"
+    }
+}
+
+=== 5. Contagem de mensagens na DLQ (guias-dlq) ===
+{
+    "Attributes": {
+        "ApproximateNumberOfMessages": "1"
+    }
+}
+
+=== 6. Mensagem movida para a DLQ (guias-dlq) ===
+{
+    "Messages": [
+        {
+            "MessageId": "406e3ca1-7ea3-4188-a45d-56dab14b2ace",
+            "ReceiptHandle": "406e3ca1-7ea3-4188-a45d-56dab14b2ace#8f674163-ef8b-4c22-94f7-a744b8454ce6",
+            "MD5OfBody": "d2ed8f80bc4357ba5765b4dd10db25eb",
+            "Body": "{\"hospital\": \"H-Recife\"}",
+            "Attributes": {
+                "DeadLetterQueueSourceArn": "arn:aws:sqs:elasticmq:000000000000:guias",
+                "ApproximateFirstReceiveTimestamp": "1796149649161",
+                "SentTimestamp": "1796149649101",
+                "SenderId": "127.0.0.1",
+                "ApproximateReceiveCount": "4"
+            }
+        }
+    ]
+}

@@ -1,0 +1,12 @@
+[consumidor PID=10468] Escutando fila: http://localhost:9324/000000000000/guias
+10468 guia G-R-002 H-Recife
+10468 guia G-R-003 H-Recife
+10468 guia G-R-004 H-Recife
+10468 guia G-R-008 H-Recife
+10468 guia G-R-011 H-Recife
+10468 guia G-R-012 H-Recife
+10468 guia G-R-014 H-Recife
+10468 guia G-R-016 H-Recife
+10468 guia G-R-018 H-Recife
+10468 guia G-R-019 H-Recife
+falhou; volta para a fila: Pedido inválido: campo 'requisicaoId' ausente {'ApproximateReceiveCount': '2'}
